@@ -23,7 +23,7 @@ Fill in one section per ticket. Write the hypothesis BEFORE you run the command 
 - Symptom: Reports takes too long and returns 504 Gateway Timeout.
 - My hypothesis: The backend is responding slowly, and the gateway timeout is too short.
 - Command that proved it, and what it showed: time curl -s -o /dev/null -w '%{http_code}\n' http://reports.clippy.test:8080 returned HTTP 504 after approximately 2 seconds. time curl -s http://127.0.0.1:9103 returned the reports response after approximately 4 seconds.
-- Cause:The reports backend takes approximately 4 seconds to respond, but the gateway timeout was configured to only 2 seconds.
+- Cause: The reports backend takes approximately 4 seconds to respond, but the gateway timeout was configured to only 2 seconds.
 - Fix (now), and the better long-term fix: Increased the timeout in /etc/clippy-lab/routes.conf from 2 to 8 seconds. For a long-term solution, optimize report generation, cache frequently requested reports, or generate expensive reports asynchronously in the background.
 
 ## admin.clippy.test
